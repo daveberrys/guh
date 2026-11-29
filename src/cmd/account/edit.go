@@ -13,17 +13,25 @@ import (
 )
 
 var editCmd = &cobra.Command{
-	Use:   "edit",
+	Use:   "edit [editor:opt]",
 	Short: "Opens up a code editor, and opens accounts.json file",
-	Args:  cobra.ExactArgs(0),
+	Args:  cobra.MinimumNArgs(0),
 	RunE: func(c *cobra.Command, args []string) error {
 		path, _ := utils.AccountsFilePath()
-		editors := []string{"nano", "code", "zed", "zeditor", "vi", "vim", "emacs", "notepad.exe"}
+		editors := []string{"nano", "zed", "zeditor", "vi", "vim", "emacs", "notepad.exe", "code"}
 		// editors := []string{"this", "is", "a", "_test", "for", "fail"}
-		for _, editor := range editors {
-			if _, err := exec.Command(editor, path).Output(); err == nil {
-			    fmt.Printf("Opening editor: %s\n", editor)
-			    return nil
+
+		if len(args) > 0 && args[0] != "" {
+			if _, err := exec.Command(args[0], path).Output(); err == nil {
+				fmt.Printf("Opening editor: %s\n", args[0])
+				return nil
+			}
+		} else {
+			for _, editor := range editors {
+				if _, err := exec.Command(editor, path).Output(); err == nil {
+					fmt.Printf("Opening editor: %s\n", editor)
+					return nil
+				}
 			}
 		}
 
