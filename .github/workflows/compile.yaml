@@ -1,8 +1,13 @@
 name: GUH Builder
+
 on:
   push:
-    branches:
-      - '**'
+    paths:
+      - 'src/**'
+      - 'main.go'
+      - 'go.mod'
+      - 'go.sum'
+  workflow_dispatch:
 
 jobs:
     build:
