@@ -9,11 +9,16 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func init() { cmd.RootCmd.AddCommand(stashCmd) }
+func init() {
+	cmd.RootCmd.AddCommand(stashCmd)
+	stashCmd.AddCommand(allCmd)
+	stashCmd.AddCommand(listCmd)
+	stashCmd.AddCommand(popCmd)
+}
 
 var stashCmd = &cobra.Command{
 	Use:   "stash",
-	Short: "Stash current changes",
+	Short: "Manage and stash current changes",
 	Args:  cobra.NoArgs,
 	RunE: func(cobraCmd *cobra.Command, args []string) error {
 		return utils.RunGitSequence(false, []string{"stash"})

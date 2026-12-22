@@ -32,6 +32,9 @@
 - [`push`](#push)
 - [`signoff`](#signoff)
 - [`stash`](#stash)
+  - [`stash all`](#stash-all)
+  - [`stash list`](#stash-list)
+  - [`stash pop`](#stash-pop)
 - [`undo`](#undo)
 
 ---
@@ -393,6 +396,39 @@ guh stash
 ```
 
 Equivalent to `git stash`.
+
+### `stash all`
+
+Stash all changes (including untracked files) with an optional name. Does not include `.gitignore`d files.
+
+```
+guh stash all
+guh stash all "<name>"
+```
+
+Equivalent to `git stash push -u` or `git stash push -u -m "<name>"`.
+
+### `stash list`
+
+List all stashes.
+
+```
+guh stash list
+```
+
+Equivalent to `git stash list`.
+
+### `stash pop`
+
+Pop the latest stash, or pop a specific stash matching the given name or ref (e.g. `stash@{0}`).
+
+```
+guh stash pop
+guh stash pop "<name>"
+guh stash pop stash@{0}
+```
+
+When given a name, matches against the stash message in `git stash list`. Returns an error if the name is empty, matches no stash, or matches multiple stashes (listing the matching refs).
 
 ---
 
